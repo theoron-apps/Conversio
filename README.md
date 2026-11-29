@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/macOS-15%2B-1C1C1E?style=flat-square&logo=apple&logoColor=white" alt="macOS 15+">
   <img src="https://img.shields.io/badge/Apple%20silicon-M1%2B-1C1C1E?style=flat-square" alt="Apple silicon">
   <a href="https://t.me/TheoronApps"><img src="https://img.shields.io/badge/news-@TheoronApps-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
+  <a href="https://theoron.app/en/conversio"><img src="https://img.shields.io/badge/website-theoron.app-1C1C1E?style=flat-square&logo=safari&logoColor=white" alt="theoron.app"></a>
 </p>
 
 <p align="center">
