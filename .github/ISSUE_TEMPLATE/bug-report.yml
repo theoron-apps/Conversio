@@ -2,6 +2,10 @@ name: 🐞 Bug report
 description: Something in Conversio itself doesn't work.
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Conversio is in open beta, and reports like this one are what make it better.
   - type: textarea
     id: what
     attributes:

@@ -40,6 +40,11 @@
   <a href="#guides">Guides</a>
 </p>
 
+> [!IMPORTANT]
+> **Conversio is in open beta.** The app is still taking shape, so some things may not work as expected yet. It is provided “as is”, without warranty of any kind, and the developer is not liable for any problems that may arise from its use.
+>
+> You can help it grow: if something breaks or behaves oddly, please [report it in Issues](../../issues/new/choose). Every report makes the next release better — thank you for testing!
+
 ---
 
 Conversio runs the Windows version of Steam and your Windows games on a Mac with Apple silicon — like CrossOver, but **free**. It sets everything up with one button, keeps your games on a wall of Steam covers, picks the right graphics for every game and lets you tune each one separately.
