@@ -34,7 +34,7 @@ The bottom of the window shows what's happening and how far along it is.
 
 ## 5. For DirectX 12 games
 
-Newer games such as GTA V Enhanced only run through Apple's D3DMetal. It's free, but you download it yourself — see the [D3DMetal guide](d3dmetal.md).
+Newer games such as GTA V Enhanced only run through Apple's D3DMetal. It's free; since 2.4 Conversio installs it by itself, in 2.3 and earlier see the [D3DMetal guide](d3dmetal.md).
 
 ## Updates
 

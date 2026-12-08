@@ -110,7 +110,7 @@ You need a Mac with Apple silicon (M1 or later), macOS 15 Sequoia or later, and 
 - **Automatic graphics** — Conversio picks D3DMetal or DXVK for each game. If a game fails to start, it retries with the other one and remembers what worked.
 - **Settings for every game** — graphics, Metal HUD with FPS, an FPS limit, low latency, launch arguments and environment variables.
 - **Game profiles** — GTA V Enhanced and Legacy, Euro Truck Simulator 2, American Truck Simulator, Hearts of Iron IV and Dota 2 set themselves up the first time they appear.
-- **DirectX 12** — import D3DMetal from Apple's free Game Porting Toolkit, and DirectX 11 and 12 games run on Metal.
+- **DirectX 12** — since 2.4 Conversio installs Apple's D3DMetal by itself, and DirectX 11 and 12 games run on Metal.
 - **Looks after your game** — warns when screen recording or low memory slows a game down, keeps the Mac awake while you play or download, and shows downloads in the menu bar.
 - **Bottles and other programs** — separate Windows installations, like in CrossOver; run any `.exe`, `.msi` or `.bat`, not only Steam games.
 
@@ -132,10 +132,10 @@ Windows games don't run on macOS by themselves. Conversio puts a few free layers
 |---|---|---|
 | **Wine** | Runs Windows programs: translates Windows calls into macOS ones | Our own builds of CrossOver's open-source Wine: [conversio-wine](https://github.com/theoron-apps/conversio-wine) |
 | **DXVK** | Translates DirectX 9–11 into Vulkan, and MoltenVK turns it into Metal | [DXVK-macOS](https://github.com/Gcenx/DXVK-macOS) |
-| **D3DMetal** *(optional)* | Apple's own translation of DirectX 11 and 12 into Metal | Apple's free [Game Porting Toolkit](https://developer.apple.com/games/game-porting-toolkit/) |
+| **D3DMetal** *(optional)* | Apple's own translation of DirectX 11 and 12 into Metal | Apple's free [Game Porting Toolkit](https://developer.apple.com/games/game-porting-toolkit/); since 2.4 Conversio downloads it by itself |
 | **Rosetta 2** | Runs Intel code on Apple silicon | Built into macOS |
 
-Nothing has to be bought. Wine and DXVK are downloaded automatically. D3DMetal is free too, but Apple doesn't allow other apps to ship it, so you download it yourself with a regular Apple ID — [the guide](docs/guides/d3dmetal.md) takes two minutes.
+Nothing has to be bought. Wine, DXVK and, since 2.4, D3DMetal are downloaded automatically. Apple's license allows D3DMetal to be shared for non-commercial use, so Conversio takes it from its own GitHub — no Apple ID needed. In 2.3 and earlier you download it yourself with a regular Apple ID — [the guide](docs/guides/d3dmetal.md) takes two minutes.
 
 ## Games
 
@@ -166,7 +166,7 @@ Found a game that works or doesn't? [Open a game report](../../issues/new/choose
 <details>
 <summary><b>Is it really free?</b></summary>
 <br>
-Yes. Conversio, Wine and DXVK are free, and so is Apple's D3DMetal — you only need a regular Apple ID to download it. You play the games you already own on Steam.
+Yes. Conversio, Wine, DXVK and Apple's D3DMetal are all free, and since 2.4 Conversio downloads D3DMetal for you, without an Apple ID. You play the games you already own on Steam.
 </details>
 
 <details>
@@ -222,7 +222,7 @@ Right-click its cover and choose <b>Why Won't It Start?…</b> — Conversio sho
 Step by step, in English and Russian:
 
 - **[Install](docs/guides/install.md)** — from the DMG to the first game
-- **[D3DMetal for DirectX 12](docs/guides/d3dmetal.md)** — where to download it and how to import it
+- **[D3DMetal for DirectX 12](docs/guides/d3dmetal.md)** — installed by itself since 2.4; how to take a newer version from Apple
 - **[GTA V Enhanced](docs/guides/gta-v-enhanced.md)** — first launch and tested graphics settings
 - **[Troubleshooting](docs/guides/troubleshooting.md)** — when a game doesn't start or runs slowly
 
@@ -247,6 +247,7 @@ On the welcome screen, click **Install Everything**. Conversio installs whatever
 | **Rosetta 2** | macOS asks for an administrator password and installs Apple's translator for Intel apps | 1–2 minutes |
 | **Wine** | Our Wine build downloads from GitHub, about 300 MB | 1–5 minutes |
 | **DXVK** | The DirectX 9–11 to Metal translation downloads | under a minute |
+| **D3DMetal** *(since 2.4)* | Apple's DirectX 11–12 to Metal translation downloads from Conversio's GitHub, about 17 MB | under a minute |
 | **A bottle with Steam** | A “Windows” is created in Conversio's folder and Steam for Windows is installed into it | 1–3 minutes |
 
 Progress shows at the bottom of the window. Since version 2.1 the current step also says what is happening, and if it takes too long, “Not working?” tips open by themselves.
@@ -271,9 +272,9 @@ Steam's window may open on another desktop or behind other windows — click **O
 
 The first launch of every game is usually slower and may stutter: Metal is compiling shaders. From the second launch on they come from the cache.
 
-### 5. D3DMetal for DirectX 12 (optional)
+### 5. D3DMetal for DirectX 12
 
-Many newer DirectX 12 games need Apple's D3DMetal. It is free, but Apple only lets you download it yourself:
+Many newer DirectX 12 games need Apple's D3DMetal. Since 2.4 **Install Everything** sets it up by itself, and if it's missing, **Settings → Engine** has a **Download** button. Apple's site is only needed in Conversio 2.3 and earlier, or for a version newer than the one Conversio ships (4.0 beta 3):
 
 1. In Conversio, click **Download from Apple** — on the welcome screen or in **Settings → Engine**. Apple's download page opens.
 2. Sign in with a regular Apple ID and click **Download** next to the newest **Evaluation environment for Windows games** (4.0 beta 3 or later for GTA V Enhanced and other new games).
@@ -305,7 +306,7 @@ For each game Conversio translates DirectX to Metal in one of these ways:
 | Option | What it's for |
 |---|---|
 | **Automatic** *(default)* | Conversio checks the game's DirectX version and bitness and picks for you. If the game closes within seconds, it tries the other option and remembers the one that works |
-| **D3DMetal** | DirectX 11 and 12, 64-bit games. Needs the import from the Game Porting Toolkit |
+| **D3DMetal** | DirectX 11 and 12, 64-bit games. Installed with everything else since 2.4 (earlier: imported from the Game Porting Toolkit) |
 | **DXVK** | DirectX 9–11, including 32-bit games |
 | **DXMT** *(experimental)* | DirectX 10–11 straight to Metal. Downloaded in **Settings → Engine**, chosen only by hand |
 | **Same as bottle** | Whatever the bottle uses |
@@ -343,7 +344,7 @@ Games started through Steam inherit Steam's settings. If a game has its own sett
 
 | Setting | What it does |
 |---|---|
-| Graphics | **Automatic**, **D3DMetal** (when imported), **DXVK**, **DXMT** (when downloaded) or the bottle's choice |
+| Graphics | **Automatic**, **D3DMetal** (when installed), **DXVK**, **DXMT** (when downloaded) or the bottle's choice |
 | DLSS on MetalFX | Apple's upscaling for games that support DLSS — D3DMetal only |
 | DXVK async shaders | Less stutter while shaders compile |
 | Metal HUD | FPS, frame time and GPU load on top of the game |
@@ -424,6 +425,7 @@ Find what you're seeing and try the tips in order. Nothing helped? [Tell us](#re
 
 ### D3DMetal
 
+- **D3DMetal didn't download during Install Everything.** Click **Download** in **Settings → Engine**. Setup goes on without it, and DirectX 11 games still run on DXVK.
 - **“The selected file doesn't contain D3DMetal”.** It must be the **Evaluation environment for Windows games**, not other Game Porting Toolkit downloads.
 - **“The image never got mounted”.** Open the DMG yourself, click **Agree** in Apple's license and import again.
 - **“Close Steam, games, and any other programs…”.** Close Steam and games and try again. Since 2.1 Conversio does this for you after asking.

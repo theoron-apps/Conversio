@@ -1,6 +1,6 @@
 # D3DMetal for DirectX 12 games
 
-D3DMetal is Apple's own translation of DirectX 11 and 12 into Metal. It's free, but Apple doesn't allow other apps to ship it, so you download it yourself, once.
+D3DMetal is Apple's own translation of DirectX 11 and 12 into Metal. It's free, and Apple's license allows sharing it for non-commercial use, so since version 2.4 Conversio downloads it by itself during **Install Everything** (or **Settings → Engine → Download**). This guide is for Conversio 2.3 and earlier, or for a version newer than the one Conversio ships (4.0 beta 3).
 
 ## 1. Download "Evaluation environment for Windows games"
 
